@@ -137,7 +137,7 @@
       </a>
     </li>
     <li>
-      <a href="main.tex" download>
+      <a href="https://raw.githubusercontent.com/cvml-illinois/iccv27-workshop-proposal-template/main/main.tex" download="main.tex" id="tex-download">
         <span class="file"><strong>main.tex</strong><span>LaTeX source file</span></span>
         <span class="action">Download</span>
       </a>
@@ -161,5 +161,26 @@
     <a href="mailto:iccv27-wc@googlegroups.com">iccv27-wc@googlegroups.com</a>
   </footer>
 </main>
+<script>
+  // The file lives on another origin, where browsers ignore the download
+  // attribute and would just display the text. Fetch it and save it instead.
+  document.getElementById('tex-download').addEventListener('click', async function (e) {
+    e.preventDefault();
+    try {
+      const res = await fetch(this.href);
+      if (!res.ok) throw new Error(res.status);
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'main.tex';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      window.location.href = this.href;
+    }
+  });
+</script>
 </body>
 </html>
