@@ -7,14 +7,17 @@
 <meta name="description" content="Download the LaTeX template for ICCV 2027 workshop proposals.">
 <style>
   :root {
-    --bg: #f6f5f1;
+    --bg: #f5f4f0;
     --card: #ffffff;
     --ink: #1c1d21;
-    --muted: #62646b;
-    --line: #e2e0d9;
+    --muted: #666870;
+    --line: #e6e4dd;
     --accent: #0b4f9e;
+    --accent-hover: #093f7f;
     --accent-ink: #ffffff;
-    --accent-soft: #e8f0fa;
+    --accent-soft: #eaf1fa;
+    --row-hover: #fafaf7;
+    --shadow: 0 1px 2px rgba(20, 22, 30, .04), 0 8px 24px -12px rgba(20, 22, 30, .12);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -22,53 +25,40 @@
       --card: #1c1e23;
       --ink: #ecebe7;
       --muted: #a0a2a9;
-      --line: #2e3138;
+      --line: #2c2f36;
       --accent: #7fb2f0;
+      --accent-hover: #9cc4f5;
       --accent-ink: #0d1420;
-      --accent-soft: #1f2a3a;
+      --accent-soft: #212c3d;
+      --row-hover: #21242a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .5);
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: start center;
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 72px 24px 48px;
-  }
-  .eyebrow {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 12px;
+    width: 100%;
+    max-width: 680px;
+    padding: clamp(40px, 10vh, 96px) 24px 48px;
   }
   h1 {
-    font-size: clamp(24px, 4.5vw, 32px);
-    line-height: 1.15;
+    font-size: clamp(24px, 4.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -.02em;
-    margin: 0 0 16px;
+    margin: 0 0 28px;
     text-wrap: balance;
-  }
-  .lede {
-    font-size: 18px;
-    color: var(--muted);
-    margin: 0 0 36px;
-    max-width: 58ch;
-  }
-  h2 {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 40px 0 12px;
+    text-align: center;
   }
   .downloads {
     list-style: none;
@@ -76,7 +66,8 @@
     padding: 0;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
   .downloads li + li { border-top: 1px solid var(--line); }
@@ -84,98 +75,85 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 18px 20px;
+    padding: 16px 20px;
     color: inherit;
     text-decoration: none;
     transition: background .15s;
   }
-  .downloads a:hover { background: var(--accent-soft); }
+  .downloads a:hover { background: var(--row-hover); }
   .downloads a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .badge {
-    flex: none;
-    width: 52px;
-    padding: 6px 0;
-    border-radius: 6px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    text-align: center;
-  }
-  .downloads a:hover .badge { background: var(--accent); color: var(--accent-ink); }
   .file { flex: 1; min-width: 0; }
-  .file strong { display: block; font-weight: 600; }
+  .file strong { display: block; font-weight: 600; letter-spacing: -.005em; }
   .file span { display: block; font-size: 14px; color: var(--muted); }
   .action {
     flex: none;
+    min-width: 108px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-size: 14px;
     font-weight: 600;
-    color: var(--accent);
+    text-align: center;
     white-space: nowrap;
+    transition: background .15s, color .15s;
   }
-  .steps {
-    margin: 0;
-    padding-left: 22px;
+  .action.secondary { background: var(--accent-soft); color: var(--accent); }
+  .downloads a:hover .action { background: var(--accent-hover); color: var(--accent-ink); }
+  .action i {
+    display: inline-block;
+    margin-left: 2px;
+    font-style: normal;
+    transition: transform .15s;
   }
-  .steps li { margin-bottom: 8px; }
-  .steps li::marker { color: var(--muted); }
-  code {
-    font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    background: var(--accent-soft);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-  .links { margin: 0; padding: 0; list-style: none; }
-  .links li { margin-bottom: 6px; }
-  .links a, footer a { color: var(--accent); text-underline-offset: 3px; }
+  .downloads a:hover .action i.down { transform: translateY(2px); }
+  .downloads a:hover .action i.out { transform: translate(2px, -2px); }
   footer {
-    margin-top: 56px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
+    margin-top: 24px;
     font-size: 14px;
     color: var(--muted);
+    text-align: center;
   }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 480px) {
-    main { padding-top: 48px; }
-    .action { display: none; }
+    .downloads a { padding: 14px 16px; gap: 12px; }
+    .action { min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
 <main>
   <h1>ICCV 2027 Workshop Proposal Template</h1>
-
-  <h2>Downloads</h2>
   <ul class="downloads">
     <li>
       <a href="https://github.com/cvml-illinois/iccv27-workshop-proposal-template/archive/refs/heads/main.zip">
-        <span class="badge">ZIP</span>
         <span class="file"><strong>Full template</strong><span>LaTeX source and example PDF in one archive</span></span>
-        <span class="action">Download ↓</span>
+        <span class="action">Download</span>
       </a>
     </li>
     <li>
       <a href="main.tex" download>
-        <span class="badge">TEX</span>
         <span class="file"><strong>main.tex</strong><span>LaTeX source file</span></span>
-        <span class="action">Download ↓</span>
+        <span class="action">Download</span>
       </a>
     </li>
     <li>
       <a href="https://github.com/cvml-illinois/iccv27-workshop-proposal-template/" target="_blank" rel="noopener">
-        <span class="badge">GIT</span>
         <span class="file"><strong>GitHub repository</strong><span>Browse or clone the template source</span></span>
-        <span class="action">Open ↗</span>
+        <span class="action secondary">Open <i class="out">↗</i></span>
       </a>
     </li>
     <li>
       <a href="https://www.overleaf.com/project/6b176f6097aa6a7a4b582fc7/share#a4ce776d5cd9e1871c033ca61fb3576145d781254deb567c" target="_blank" rel="noopener">
-        <span class="badge">WEB</span>
         <span class="file"><strong>Open in Overleaf</strong><span>View the template project in the browser</span></span>
-        <span class="action">Open ↗</span>
+        <span class="action secondary">Open <i class="out">↗</i></span>
       </a>
     </li>
   </ul>
-
 
   <footer>
     Contact the ICCV 2027 workshop chairs at
