@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICCV 2027 Workshop Proposal Template</title>
+<meta name="description" content="Download the LaTeX template for ICCV 2027 workshop proposals.">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --ink: #1c1d21;
+    --muted: #62646b;
+    --line: #e2e0d9;
+    --accent: #0b4f9e;
+    --accent-ink: #ffffff;
+    --accent-soft: #e8f0fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131417;
+      --card: #1c1e23;
+      --ink: #ecebe7;
+      --muted: #a0a2a9;
+      --line: #2e3138;
+      --accent: #7fb2f0;
+      --accent-ink: #0d1420;
+      --accent-soft: #1f2a3a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-size: clamp(24px, 4.5vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin: 0 0 16px;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 36px;
+    max-width: 58ch;
+  }
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 40px 0 12px;
+  }
+  .downloads {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .downloads li + li { border-top: 1px solid var(--line); }
+  .downloads a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    color: inherit;
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .downloads a:hover { background: var(--accent-soft); }
+  .downloads a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .badge {
+    flex: none;
+    width: 52px;
+    padding: 6px 0;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-align: center;
+  }
+  .downloads a:hover .badge { background: var(--accent); color: var(--accent-ink); }
+  .file { flex: 1; min-width: 0; }
+  .file strong { display: block; font-weight: 600; }
+  .file span { display: block; font-size: 14px; color: var(--muted); }
+  .action {
+    flex: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 22px;
+  }
+  .steps li { margin-bottom: 8px; }
+  .steps li::marker { color: var(--muted); }
+  code {
+    font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .links { margin: 0; padding: 0; list-style: none; }
+  .links li { margin-bottom: 6px; }
+  .links a, footer a { color: var(--accent); text-underline-offset: 3px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 480px) {
+    main { padding-top: 48px; }
+    .action { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>ICCV 2027 Workshop Proposal Template</h1>
+
+  <h2>Downloads</h2>
+  <ul class="downloads">
+    <li>
+      <a href="https://github.com/cvml-illinois/iccv27-workshop-proposal-template/archive/refs/heads/main.zip">
+        <span class="badge">ZIP</span>
+        <span class="file"><strong>Full template</strong><span>LaTeX source and example PDF in one archive</span></span>
+        <span class="action">Download ↓</span>
+      </a>
+    </li>
+    <li>
+      <a href="main.tex" download>
+        <span class="badge">TEX</span>
+        <span class="file"><strong>main.tex</strong><span>LaTeX source file</span></span>
+        <span class="action">Download ↓</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://github.com/cvml-illinois/iccv27-workshop-proposal-template/" target="_blank" rel="noopener">
+        <span class="badge">GIT</span>
+        <span class="file"><strong>GitHub repository</strong><span>Browse or clone the template source</span></span>
+        <span class="action">Open ↗</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.overleaf.com/project/6b176f6097aa6a7a4b582fc7/share#a4ce776d5cd9e1871c033ca61fb3576145d781254deb567c" target="_blank" rel="noopener">
+        <span class="badge">WEB</span>
+        <span class="file"><strong>Open in Overleaf</strong><span>View the template project in the browser</span></span>
+        <span class="action">Open ↗</span>
+      </a>
+    </li>
+  </ul>
+
+
+  <footer>
+    Contact the ICCV 2027 workshop chairs at
+    <a href="mailto:iccv27-wc@googlegroups.com">iccv27-wc@googlegroups.com</a>
+  </footer>
+</main>
+</body>
+</html>
